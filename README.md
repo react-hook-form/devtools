@@ -1,83 +1,66 @@
-<div align="center">
-    <p align="center">
-        <a href="https://react-hook-form.com" title="React Hook Form - Simple React forms validation">
-            <img src="https://raw.githubusercontent.com/bluebill1049/react-hook-form/master/docs/logo.png" alt="React Hook Form Logo - React hook custom hook for form validation" />
-        </a>
-    </p>
-</div>
+# React Hook Form DevTools
 
-<p align="center">Performant, flexible and extensible forms with easy to use validation.</p>
+Performant, flexible and extensible forms with easy-to-use validation.
 
-<div align="center">
+## 🚀 DevTools has a new home!
 
-[![npm downloads](https://img.shields.io/npm/dm/@hookform/devtools.svg?style=for-the-badge)](https://www.npmjs.com/package/@hookform/devtools)
-[![npm](https://img.shields.io/npm/dt/@hookform/devtools.svg?style=for-the-badge)](https://www.npmjs.com/package/@hookform/devtools)
-[![npm](https://img.shields.io/bundlephobia/minzip/@hookform/devtools?style=for-the-badge)](https://bundlephobia.com/result?p=@hookform/devtools)
+Starting from React Hook Form **v7.93.0**, DevTools is built directly into `react-hook-form`.
 
-</div>
+No additional package is required. The new DevTools is lightweight and available through a separate entry point, keeping your core bundle unaffected when unused.
 
-<img src="https://react-hook-form.com/images/dev-tool.png" />
+## Installation
 
-## Goal
-
-This React Component will help you to debug forms when working React Hook Form, and give you more insight about your form's detail.
-
-## Install
-
-    $ npm install @hookform/devtools -D
+```bash
+npm install react-hook-form@latest
+```
 
 ## Quickstart
 
-```typescript jsx
-import React from 'react';
+```tsx
 import { useForm } from 'react-hook-form';
-import { DevTool } from '@hookform/devtools';
-import './App.css';
+import { DevTool } from 'react-hook-form/devtools';
 
-const App = () => {
-  const { register, control, handleSubmit } = useForm({
-    mode: 'onChange',
-  });
+function App() {
+  const { register, control, handleSubmit } = useForm();
 
   return (
     <>
-      <DevTool control={control} placement="top-left" />
-
-      <form onSubmit={handleSubmit((d) => console.log(d))}>
-        <h1>React Hook Form DevTools</h1>
-
-        <label>Test</label>
-        <input name="test" ref={register} />
-
+      <form onSubmit={handleSubmit(console.log)}>
+        <input {...register('firstName')} />
         <input type="submit" />
       </form>
+
+      <DevTool control={control} placement="top-left" />
     </>
   );
-};
+}
 
 export default App;
 ```
 
-## Backers
+## Migration
 
-Thanks goes to all our backers! [[Become a backer](https://opencollective.com/react-hook-form#backer)].
+Replace your existing import:
 
-<a href="https://opencollective.com/react-hook-form#backers">
-    <img src="https://opencollective.com/react-hook-form/backers.svg?width=950" />
-</a>
+```diff
+- import { DevTool } from '@hookform/devtools';
++ import { DevTool } from 'react-hook-form/devtools';
+```
 
-## Organizations
+You can then remove the standalone package:
 
-Thanks goes to these wonderful organizations! [[Contribute](https://opencollective.com/react-hook-form/contribute)].
+```bash
+npm uninstall @hookform/devtools
+```
 
-<a href="https://github.com/react-hook-form/react-hook-form/graphs/contributors">
-    <img src="https://opencollective.com/react-hook-form/organizations.svg?width=950" />
-</a>
+The standalone `@hookform/devtools` package remains available for existing applications. New development will continue in the main React Hook Form repository.
 
-## Contributors
+## Links
 
-Thanks goes to these wonderful people! [[Become a contributor](https://github.com/react-hook-form/react-hook-form/blob/master/CONTRIBUTING.md)].
+- [React Hook Form](https://github.com/react-hook-form/react-hook-form)
+- [DevTools source code](https://github.com/react-hook-form/react-hook-form/tree/master/src/devtools)
+- [Official website](https://react-hook-form.com)
 
-<a href="https://github.com/react-hook-form/react-hook-form/graphs/contributors">
-    <img src="https://opencollective.com/react-hook-form/contributors.svg?width=950" />
-</a>
+## ❤️ Thank You
+
+A huge thank you to all the contributors, sponsors and community members who have supported React Hook Form DevTools over the years!
